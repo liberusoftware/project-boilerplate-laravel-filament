@@ -121,11 +121,11 @@
   },
   "liberusoftware/integrations": {
     "path": "modules/integrations",
-    "reference": "f6321c45b0ea2e3a94101bbd18d0ceed073f54ad",
+    "reference": "7ea54c002c0e2f957b38d6907fee3ac7b4ad1fef",
     "repository": "https://github.com/liberusoftware/module-integrations",
-    "source_signature": "2c73aba3ff90d835a1d6b6569675de04a2c000e492d80a1def8f35c88ac60c81",
-    "source_tree": "2f03f86ade7758a965ce6d8fa923ea10891d9444",
-    "version": "1.14.0"
+    "source_signature": "19a212f8438364d358b3feb062397897c33907ff815b795c27c87373a613cf1f",
+    "source_tree": "f01e55413068ef96eef59c902e6a8026f45fab19",
+    "version": "1.15.0"
   },
   "liberusoftware/integrations-google": {
     "path": "modules/integrations-google",
@@ -401,11 +401,11 @@
   },
   "liberusoftware/theme-support": {
     "path": "modules/theme-support",
-    "reference": "c33df013cf00cbb2ad21ae74ac9b5a696ef94088",
+    "reference": "4d95781460f284858998bbe299480ccdef76df7b",
     "repository": "https://github.com/liberusoftware/module-theme-support",
     "source_signature": "2b1e8306c7e38dcaaec3bb606c51ad70021b2f18a2d42f4aae5dba5fb64374e7",
-    "source_tree": "e2270db92d78a10a8892161f4553d9e827ec67cc",
-    "version": "1.9.1"
+    "source_tree": "f1a656f0689d9046b1e3ae21761ec14fb9b723d4",
+    "version": "1.10.0"
   },
   "liberusoftware/theme-support-livewire": {
     "path": "modules/theme-support-livewire",
