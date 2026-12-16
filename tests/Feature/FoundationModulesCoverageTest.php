@@ -7,6 +7,7 @@ require_once dirname(__DIR__, 2).'/modules/theme-support/tests/Fixtures/Composer
 use App\Models\User;
 use BladeUI\Heroicons\BladeHeroiconsServiceProvider;
 use BladeUI\Icons\BladeIconsServiceProvider;
+use Composer\Autoload\ClassLoader;
 use Composer\InstalledVersions;
 use Filament\Actions\ActionsServiceProvider;
 use Filament\Facades\Filament;
@@ -161,6 +162,18 @@ final class VerifiableUserStub extends User implements MustVerifyEmail
     }
 }
 
+function coverageReloadInstalledVersions(array $data): void
+{
+    InstalledVersions::reload($data);
+
+    $ref = new ReflectionProperty(InstalledVersions::class, 'installedByVendor');
+    $byVendor = [];
+    foreach (array_keys(ClassLoader::getRegisteredLoaders()) as $vendorDir) {
+        $byVendor[$vendorDir] = $data;
+    }
+    $ref->setValue(null, $byVendor);
+}
+
 function coverageIsolatedModule(string $root, array &$installed, string $name, array $manifest = [], ?string $raw = null, bool $isInstalled = true): void
 {
     $dir = "{$root}/{$name}";
@@ -181,7 +194,7 @@ function coverageIsolatedModule(string $root, array &$installed, string $name, a
             'pretty_version' => '1.0.0', 'version' => '1.0.0.0', 'reference' => null,
             'type' => 'liberu-module', 'install_path' => $dir, 'aliases' => [], 'dev_requirement' => false,
         ];
-        InstalledVersions::reload($installed);
+        coverageReloadInstalledVersions($installed);
     }
 }
 
@@ -208,7 +221,7 @@ function coverageManagedModule(string $root, array &$composer, string $name, arr
             'pretty_version' => $composerVersion, 'version' => ltrim($composerVersion, 'v').'.0', 'reference' => null,
             'type' => 'liberu-module', 'install_path' => $dir, 'aliases' => [], 'dev_requirement' => false,
         ];
-        InstalledVersions::reload($composer);
+        coverageReloadInstalledVersions($composer);
     }
 }
 
@@ -773,7 +786,7 @@ it('covers ModuleManagement Filament page and plugin completely', function () {
             $manifests[$name] = Manifest::fromFile($dir.'/module.json');
             $composer['versions']['fixture/'.$name] = ['pretty_version' => '1.0.0', 'version' => '1.0.0.0', 'reference' => null, 'type' => 'liberu-module', 'install_path' => $dir, 'aliases' => [], 'dev_requirement' => false];
         }
-        InstalledVersions::reload($composer);
+        coverageReloadInstalledVersions($composer);
 
         if (! Schema::hasTable('module_activations')) {
             Schema::create('module_activations', function ($table) {
@@ -1080,7 +1093,7 @@ it('covers ModuleManagement, ModuleActivations, ModuleValidator, and ModuleValid
         ], JSON_THROW_ON_ERROR));
         file_put_contents("{$dir}/composer.json", json_encode(['name' => 'liberusoftware/module-liberu-alpha', 'type' => 'liberu-module', 'extra' => ['liberu' => ['name' => 'liberu-alpha']]], JSON_THROW_ON_ERROR));
         $composer['versions']['liberusoftware/module-liberu-alpha'] = ['pretty_version' => '1.1.2', 'version' => '1.1.2.0', 'reference' => null, 'type' => 'liberu-module', 'install_path' => $dir, 'aliases' => [], 'dev_requirement' => false];
-        InstalledVersions::reload($composer);
+        coverageReloadInstalledVersions($composer);
         expect((new ModuleValidator())->validate(new ModuleRegistry(['liberu-alpha' => Manifest::fromFile("{$dir}/module.json")]), app()->version()))->toBe([]);
 
         $dependencies = ['liberusoftware/first' => '^1.0', 'liberusoftware/second' => '^2.0'];
