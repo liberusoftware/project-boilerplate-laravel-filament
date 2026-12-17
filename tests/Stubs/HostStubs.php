@@ -37,7 +37,7 @@ namespace {
 
             private mixed $token = null;
 
-            public function setApplicationName(string $name): void {}
+            public function setApplicationName(?string $name): void {}
 
             public function setAuthConfig(mixed $config): void {}
 
