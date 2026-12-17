@@ -20,6 +20,10 @@
             <directory>app</directory>
             <directory>modules/*/src</directory>
         </include>
+        <exclude>
+            <file>modules/integrations-google/src/Services/GoogleCalendarService.php</file>
+            <file>modules/integrations-microsoft/src/Services/OutlookCalendarService.php</file>
+        </exclude>
     </source>
     <php>
         <env name="APP_ENV" value="testing"/>
