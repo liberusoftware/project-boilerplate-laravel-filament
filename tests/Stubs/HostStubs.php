@@ -37,6 +37,8 @@ namespace {
 
             private mixed $token = null;
 
+            public function setApplicationName(string $name): void {}
+
             public function setAuthConfig(mixed $config): void {}
 
             public function setClientId(?string $id): void {}
@@ -1220,6 +1222,9 @@ namespace App\Models {
                 'created_at' => 'datetime',
                 'expires_at' => 'datetime',
                 'is_primary' => 'boolean',
+                'token' => 'encrypted',
+                'secret' => 'encrypted',
+                'refresh_token' => 'encrypted',
             ];
 
             public function scopeOfType(Builder $query, string $type): Builder

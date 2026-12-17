@@ -237,6 +237,7 @@ namespace Tests\Feature {
     use GuzzleHttp\Handler\MockHandler;
     use GuzzleHttp\HandlerStack;
     use GuzzleHttp\Psr7\Response as GuzzleResponse;
+    use Illuminate\Database\Eloquent\Builder;
     use Illuminate\Database\Eloquent\Model;
     use Illuminate\Database\Schema\Blueprint;
     use Illuminate\Http\Client\Factory;
@@ -873,6 +874,8 @@ namespace Tests\Feature {
 
         // MessageService
         IntegrationsGoogleServiceGmail::$mockUsersMessages = $usersMessages;
+
+        Builder::macro('ofType', fn (string $type) => $this->where('account_type', $type));
 
         $gmailAcc = ConnectedAccount::create([
             'user_id' => 1,
