@@ -362,9 +362,9 @@
             ]
         }
     ],
-    "homepage": "https://github.com/liberusoftware/project-boilerplate-laravel-filament",
+    "homepage": "https://github.com/liberusoftware/project-boilerplate-laravel-php-filament",
     "support": {
-        "issues": "https://github.com/liberusoftware/project-boilerplate-laravel-filament/issues",
-        "source": "https://github.com/liberusoftware/project-boilerplate-laravel-filament"
+        "issues": "https://github.com/liberusoftware/project-boilerplate-laravel-php-filament/issues",
+        "source": "https://github.com/liberusoftware/project-boilerplate-laravel-php-filament"
     }
 }
